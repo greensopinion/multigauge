@@ -11,13 +11,14 @@ class CircularGauge extends StatefulWidget {
   final MultiGaugeStyle style;
   final GaugeDatasetStyle datasetStyle;
 
-  const CircularGauge(
-      {super.key,
-      required this.size,
-      required this.model,
-      required this.dataset,
-      required this.style,
-      required this.datasetStyle});
+  const CircularGauge({
+    super.key,
+    required this.size,
+    required this.model,
+    required this.dataset,
+    required this.style,
+    required this.datasetStyle,
+  });
 
   @override
   State<StatefulWidget> createState() => _CircularGaugeState();
@@ -32,10 +33,13 @@ class _CircularGaugeState extends State<CircularGauge>
   void initState() {
     super.initState();
     _controller = AnimationController(
-        duration: widget.style.animationDuration ?? const Duration(seconds: 0),
-        vsync: this);
-    final curve =
-        CurvedAnimation(parent: _controller, curve: Curves.easeOutSine);
+      duration: widget.style.animationDuration ?? const Duration(seconds: 0),
+      vsync: this,
+    );
+    final curve = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutSine,
+    );
     _animation = Tween<double>(begin: 0, end: 1.0).animate(curve)
       ..addListener(() {
         setState(() {});
@@ -67,7 +71,8 @@ class _CircularGaugeState extends State<CircularGauge>
 
   @override
   Widget build(BuildContext context) {
-    final lower = (widget.dataset.lower ?? widget.model.lowerBound) -
+    final lower =
+        (widget.dataset.lower ?? widget.model.lowerBound) -
         widget.model.lowerBound;
     final upper = widget.dataset.upper;
     if (upper != null) {
@@ -76,7 +81,8 @@ class _CircularGaugeState extends State<CircularGauge>
       final size = (bandUpper - lower);
       return GaugeBand(
         key: Key(
-            '${widget.key}_CircularGaugeState${widget.style.hashCode}_${_animation.value}'),
+          '${widget.key}_CircularGaugeState${widget.style.hashCode}_${_animation.value}',
+        ),
         size: widget.size,
         color: widget.datasetStyle.color,
         lineSize: widget.style.thickness,

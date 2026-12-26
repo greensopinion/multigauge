@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../multigauge.dart';
 
 /// The visual style of a [MultiGauge]. Must have at least as many [datasetStyles]
@@ -17,11 +18,12 @@ class MultiGaugeStyle {
   /// no animation.
   final Duration? animationDuration;
 
-  MultiGaugeStyle(
-      {required this.backgoundColor,
-      required this.thickness,
-      this.animationDuration,
-      required this.datasetStyles});
+  MultiGaugeStyle({
+    required this.backgoundColor,
+    required this.thickness,
+    this.animationDuration,
+    required this.datasetStyles,
+  });
 }
 
 /// The style of a dataset.

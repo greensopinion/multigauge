@@ -11,10 +11,11 @@ class MultiGaugeModel {
   /// The datasets of the gauge.
   final List<GaugeDataset> datasets;
 
-  MultiGaugeModel(
-      {required this.lowerBound,
-      required this.upperBound,
-      required this.datasets});
+  MultiGaugeModel({
+    required this.lowerBound,
+    required this.upperBound,
+    required this.datasets,
+  });
 }
 
 /// A dataset.

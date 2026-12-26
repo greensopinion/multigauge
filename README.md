@@ -21,12 +21,13 @@ This will update your `pubspec.yaml` as follows:
 
 ```yaml
 dependencies:
-  multigauge: ^1.0.0
+  multigauge: ^2.0.0
 ```
 
 ## Usage
 
 ```dart
+import 'package:material_ui/material_ui.dart';
 import 'package:multigauge/multigauge.dart';
 
 // define the model, which represents the data
