@@ -13,21 +13,25 @@ class GaugeBand extends StatelessWidget {
   final WidgetBuilder? builder;
   final bool willChange;
 
-  const GaugeBand(
-      {super.key,
-      required this.size,
-      required this.color,
-      required this.lineSize,
-      required this.strokeCap,
-      required this.start,
-      required this.end,
-      required this.extent,
-      this.willChange = false,
-      this.builder});
+  const GaugeBand({
+    super.key,
+    required this.size,
+    required this.color,
+    required this.lineSize,
+    required this.strokeCap,
+    required this.start,
+    required this.end,
+    required this.extent,
+    this.willChange = false,
+    this.builder,
+  });
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-      size: size, painter: _GaugeBandPainter(this), willChange: willChange);
+    size: size,
+    painter: _GaugeBandPainter(this),
+    willChange: willChange,
+  );
 }
 
 class _GaugeBandPainter extends CustomPainter {
@@ -45,8 +49,13 @@ class _GaugeBandPainter extends CustomPainter {
       ..strokeCap = band.strokeCap
       ..strokeWidth = band.lineSize
       ..style = PaintingStyle.stroke;
-    canvas.drawArc(Offset.zero & size, absoluteStart + startOffset,
-        max(endOffset - startOffset, minimumSweep), false, paint);
+    canvas.drawArc(
+      Offset.zero & size,
+      absoluteStart + startOffset,
+      max(endOffset - startOffset, minimumSweep),
+      false,
+      paint,
+    );
   }
 
   @override

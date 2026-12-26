@@ -1,15 +1,16 @@
 name: multigauge
 description: "Provides a multi-band gauge."
-version: 1.0.0
+version: 2.0.0
 homepage: https://github.com/greensopinion/multigauge
 
 environment:
-  sdk: '>=3.4.3 <4.0.0'
-  flutter: ">=3.10.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.1.0
 
 dev_dependencies:
   flutter_test:
